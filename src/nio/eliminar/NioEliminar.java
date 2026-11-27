@@ -1,4 +1,4 @@
-package nio.NioEliminar;
+package nio.eliminar;
 
 import nio.Operaciones;
 import nio.manejoerrores.*;

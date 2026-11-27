@@ -1,6 +1,6 @@
 package nio.copiarmover;
 
-import nio.NioEliminar.NioEliminar;
+import nio.eliminar.NioEliminar;
 import nio.Operaciones;
 import nio.manejoerrores.MensajesError;
 import nio.manejoerrores.Validador;

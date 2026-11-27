@@ -1,6 +1,6 @@
 package nio.crear;
 
-import nio.NioEliminar.NioEliminar;
+import nio.eliminar.NioEliminar;
 import nio.Operaciones;
 import nio.manejoerrores.*;
 import java.io.IOException;
