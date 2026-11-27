@@ -22,13 +22,29 @@ public class PatronesTest {
         Matcher matcherDos = patrónDos.matcher(textoDos);
         String parte = "";
 
-        if (matcher.find()) {
-            parte = matcher.group();
-            String dos = matcher.group();
+        while (matcher.find()) {
+            parte = matcher.group(1);
+            String dos = matcher.group(2);
             System.out.println(parte + " " + dos);
-        } else {
-            System.out.println("NO");
+
+            texto = texto.replace(parte, "");
+            if (dos != null) {
+                texto = texto.replace(dos, "");
+            }
+
+//            if (matcher.find()) {
+//                parte = matcher.group(1);
+//                dos = matcher.group(2);
+//                System.out.println(parte + " " + dos);
+//                break;
+//            }
         }
+        System.out.println(texto);
+
+//        if (matcher.find()) {
+//        } else {
+//            System.out.println("NO");
+//        }
 
         if (matcherDos.find()) {
             parte = matcherDos.group();

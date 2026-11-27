@@ -7,7 +7,6 @@ package nio.renombrar;
 
 import nio.Operaciones;
 import nio.manejoerrores.*;
-import java.io.IOException;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,9 +18,11 @@ import java.util.List;
 public class NioRenombrar {
 
     private static void renombrar(Path fuente, Path destino) {
-//        if (fuente.equals(destino)) {
-//            return;
-//        }
+        if (fuente.equals(destino)) {
+            MensajesError.agregarError(fuente.toString(), Operaciones.RENOMBRAR,
+                    "El origen y el destino son iguales.", new IllegalArgumentException());
+            return;
+        }
         try {
             if (Files.exists(destino)) {
                 if (Validador.sobrescribir(destino, Operaciones.RENOMBRAR)) {
@@ -60,13 +61,35 @@ public class NioRenombrar {
             ProcesarCadenas.agregarPalabrasClave(palabrasClave);
         }
 
-        try {
-            for (Path elemento : listar(rutaElementos)) {
+        for (Path elemento : listar(rutaElementos)) {
+            try {
                 String nombre = ProcesarCadenas.construirNombreManga(elemento);
                 renombrarElemento(elemento.toString(), nombre);
+            } catch (Exception e) {
+                MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
             }
-        } catch (Exception e) {
-            MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
+        }
+    }
+
+    public static void renombrarMangas(String rutaElementos, boolean tieneProblemas, String ... problemas) {
+        if (Validador.validar(rutaElementos, Operaciones.RENOMBRAR)) {
+            return;
+        }
+        if (!tieneProblemas) {
+            MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR,
+                    "Uso incorrecto de método.", new Exception());
+            return;
+        }
+
+        ProcesarCadenas.agregarProblemas(problemas);
+
+        for (Path elemento : listar(rutaElementos)) {
+            try {
+                String nombre = ProcesarCadenas.construirNombreManga(elemento);
+                renombrarElemento(elemento.toString(), nombre);
+            } catch (Exception e) {
+                MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
+            }
         }
     }
 
@@ -75,12 +98,12 @@ public class NioRenombrar {
             return;
         }
 
-        try {
-            for (Path elemento : listar(rutaElementos)) {
+        for (Path elemento : listar(rutaElementos)) {
+            try {
                 agregarPrefijo(elemento.toString(), prefijo);
+            } catch (Exception e) {
+                MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
             }
-        } catch (Exception e) {
-            MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
         }
     }
 
@@ -89,12 +112,12 @@ public class NioRenombrar {
             return;
         }
 
-        try {
-            for (Path elemento : listar(rutaElementos)) {
+        for (Path elemento : listar(rutaElementos)) {
+            try {
                 agregarSufijo(elemento.toString(), sufijo);
+            } catch (Exception e) {
+                MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
             }
-        } catch (Exception e) {
-            MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
         }
     }
 
@@ -103,12 +126,12 @@ public class NioRenombrar {
             return;
         }
 
-        try {
-            for (Path elemento : listar(rutaElementos)) {
+        for (Path elemento : listar(rutaElementos)) {
+            try {
                 quitarCadena(elemento.toString(), cadena);
+            } catch (Exception e) {
+                MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
             }
-        } catch (Exception e) {
-            MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
         }
     }
 
@@ -154,12 +177,14 @@ public class NioRenombrar {
         renombrar(fuente, destino);
     }
 
-    private static List<Path> listar(String rutaElementos) throws IOException {
+    private static List<Path> listar(String rutaElementos) {
         List<Path> elementos = new ArrayList<>();
         try (DirectoryStream<Path> ds = Files.newDirectoryStream(Path.of(rutaElementos))) {
             for (Path p : ds) {
                 elementos.add(p);
             }
+        } catch (Exception e) {
+            MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
         }
         Collections.sort(elementos);   // Orden determinista.
         return elementos;

@@ -2,8 +2,6 @@ package nio.renombrar;
 
 import nio.Operaciones;
 import nio.manejoerrores.MensajesError;
-import nio.manejoerrores.RegistroErrores;
-
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,11 +18,15 @@ public class ProcesarCadenas {
 
     private static List<String> palabrasClave = new ArrayList<>(
             Arrays.asList("Final", "Extra", "Especial", "Epílogo"));
+    private static List<String> listaProblemas = new ArrayList<>();
 
     public static void agregarPalabrasClave(String[] matrizClave) {
         Collections.addAll(palabrasClave, matrizClave); // Más limpia y eficiente.
         // palabrasClave.addAll(Arrays.asList(matrizClave));
         // palabrasClave.addAll(List.of(matrizClave));
+    }
+    public static void agregarProblemas(String ... problemas) {
+        Collections.addAll(listaProblemas, problemas);
     }
 
     public static String nombreNuevoSinCadena(Path fuente, String cadena) {
@@ -38,8 +40,8 @@ public class ProcesarCadenas {
     }
 
     public static String nombreNuevoConSufijo(Path fuente, String sufijo) {
-        Partes p = Partes.de(fuente);
-        return p.base() + sufijo + p.extension();
+        Partes partes = Partes.de(fuente);
+        return partes.base() + sufijo + partes.extension();
     }
 
     public static String nombreNuevoConExtensión(Path fuente, String nuevoNombre) {
@@ -53,17 +55,15 @@ public class ProcesarCadenas {
         String nombreManga = elemento.getParent().getFileName().toString();
         String nombreElemento = Partes.de(elemento).base();
         Matcher matcher = PATRON.matcher(nombreElemento);
-        String númeroUno = "";
-        String númeroDos = "";
-        String númeroTres = "";
+        String númeroUno;
+        String númeroDos;
         String clave = encontrarPalabraClave(nombreElemento);
 
-        while (matcher.find()) {
+        if (matcher.find()) {
             númeroUno = matcher.group(1);
             númeroDos = matcher.group(2);
-            númeroTres = matcher.group(3);
 
-            if (númeroTres != "") {
+            if (matcher.find()) {
                 MensajesError.agregarError(elemento.toString(), Operaciones.RENOMBRAR,
                         "Archivo con más de tres números", new IllegalArgumentException());
                 return elemento.getFileName().toString();
@@ -90,5 +90,17 @@ public class ProcesarCadenas {
             }
         }
         return palabra.toString();
+    }
+
+    private static String encontrarProblemas(String nombre) {
+        for (String problema: listaProblemas) {
+            Pattern patrón = Pattern.compile("(?<!\\p{L})" + Pattern.quote(problema) + "(?!\\p{L})",
+                    Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+            Matcher matcher = patrón.matcher(nombre);
+            while (matcher.find()) {
+                nombre = nombre.replace(matcher.group(), "");
+            }
+        }
+        return nombre;
     }
 }
