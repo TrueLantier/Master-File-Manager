@@ -17,7 +17,7 @@ public class ProcesarCadenas {
     );
 
     private static List<String> palabrasClave = new ArrayList<>(
-            Arrays.asList("Final", "Extra", "Especial", "Epílogo"));
+            Arrays.asList("Final", "Extra", "Especial", "Epílogo", "Prólogo"));
     private static List<String> listaProblemas = new ArrayList<>();
 
     public static void agregarPalabrasClave(String[] matrizClave) {
@@ -51,9 +51,12 @@ public class ProcesarCadenas {
     /**
      * Mangas
      */
-    public static String construirNombreManga(Path elemento) {
+    public static String construirNombreManga(Path elemento, boolean tieneProblema) {
         String nombreManga = elemento.getParent().getFileName().toString();
         String nombreElemento = Partes.de(elemento).base();
+        if (tieneProblema) {
+            nombreElemento = encontrarProblemas(nombreElemento);
+        }
         Matcher matcher = PATRON.matcher(nombreElemento);
         String númeroUno;
         String númeroDos;
@@ -66,13 +69,13 @@ public class ProcesarCadenas {
             if (matcher.find()) {
                 MensajesError.agregarError(elemento.toString(), Operaciones.RENOMBRAR,
                         "Archivo con más de tres números", new IllegalArgumentException());
-                return elemento.getFileName().toString();
+                return Partes.de(elemento).base();
             }
 
             if (númeroDos != null) {
                 return clave + númeroUno + "-" + númeroDos + " " + nombreManga;
             } else {
-                return clave + númeroUno + " " + nombreManga;
+                return clave + númeroUno + " - " + nombreManga;
             }
         }
 
@@ -93,11 +96,18 @@ public class ProcesarCadenas {
     }
 
     private static String encontrarProblemas(String nombre) {
+        nombre = nombre.toLowerCase();
         for (String problema: listaProblemas) {
-            Pattern patrón = Pattern.compile("(?<!\\p{L})" + Pattern.quote(problema) + "(?!\\p{L})",
+            Pattern patrón = Pattern.compile(Pattern.quote(problema),
                     Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+           /*
+              Este patrón los busca EXACTO, no cuando estén dentro de otras cadenas.
+              Pattern patrón = Pattern.compile("(?<!\\p{L})" + Pattern.quote(problema) + "(?!\\p{L})",
+              Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+            */
             Matcher matcher = patrón.matcher(nombre);
             while (matcher.find()) {
+                //System.out.println(matcher.group());
                 nombre = nombre.replace(matcher.group(), "");
             }
         }

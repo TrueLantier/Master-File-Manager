@@ -14,10 +14,10 @@ public class PatronesTest {
                 "(\\d+(?:\\.\\d+)?)(?:\\s*-\\s*(\\d+(?:\\.\\d+)?))?"
         );
 
-        String texto = "123Hola Mundo123-456 difuvbf 111-111";
-        String textoDos = "123Hola Mundo123-123 EXTRA";
+        String texto = "123Hola Mundo123-456 difuvbf 111-111  sdufsduf 222  ";
+        String textoDos = "123Hola Mundo123-123 EXTRA a dfe23428234 823idfn 8 ifnrfne";
         Pattern patrón = Pattern.compile("\\d+-\\d+");
-        Pattern patrónDos = Pattern.compile("exTRa", Pattern.CASE_INSENSITIVE);
+        Pattern patrónDos = Pattern.compile(" 8 ", Pattern.CASE_INSENSITIVE);
         Matcher matcher = PATRON.matcher(texto);
         Matcher matcherDos = patrónDos.matcher(textoDos);
         String parte = "";
@@ -31,7 +31,7 @@ public class PatronesTest {
             if (dos != null) {
                 texto = texto.replace(dos, "");
             }
-
+            System.out.println(texto);
 //            if (matcher.find()) {
 //                parte = matcher.group(1);
 //                dos = matcher.group(2);
@@ -39,7 +39,7 @@ public class PatronesTest {
 //                break;
 //            }
         }
-        System.out.println(texto);
+
 
 //        if (matcher.find()) {
 //        } else {

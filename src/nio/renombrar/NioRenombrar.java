@@ -63,7 +63,7 @@ public class NioRenombrar {
 
         for (Path elemento : listar(rutaElementos)) {
             try {
-                String nombre = ProcesarCadenas.construirNombreManga(elemento);
+                String nombre = ProcesarCadenas.construirNombreManga(elemento, false);
                 renombrarElemento(elemento.toString(), nombre);
             } catch (Exception e) {
                 MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
@@ -82,10 +82,9 @@ public class NioRenombrar {
         }
 
         ProcesarCadenas.agregarProblemas(problemas);
-
         for (Path elemento : listar(rutaElementos)) {
             try {
-                String nombre = ProcesarCadenas.construirNombreManga(elemento);
+                String nombre = ProcesarCadenas.construirNombreManga(elemento, true);
                 renombrarElemento(elemento.toString(), nombre);
             } catch (Exception e) {
                 MensajesError.agregarError(rutaElementos, Operaciones.RENOMBRAR, e.getMessage(), e);
