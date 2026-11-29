@@ -1,0 +1,8 @@
+Algoritmo de búsqueda de duplicados.
+Ya tengo la parte hecha de revisar el directorio origen, ver permisos, todo eso.
+Esta parte de búsqueda de duplicados es la última funcionalidad de mi File Manager. Uso Ubuntu por cierto.
+Ya tengo formas de manejar bien los errores y demás. Solo queda este algoritmo.
+Mi idea es:
+-Recibo la carpeta de inicio. Hago las verificaciones de permisos y eso. HECHO.
+-Recorro la carpeta con un Files.walk(), y todos los archivos que voy encontrando los agrego a un List<Path>. HECHO.
+-Ahora quiero hacer un Map<Long, List<Path>> para agrupar archivos por tamaño y filtrar los únicos. SIN HACER.
