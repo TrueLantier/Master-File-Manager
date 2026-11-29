@@ -1,12 +1,16 @@
 package nio.duplicados;
 
-import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 public class GrupoDuplicado {
-    private static List<InformaciónArchivo> archivos;
+    private List<InformaciónArchivo> archivos;
 
-    public static void agregarArchivo() {
+    public void agregarArchivo(InformaciónArchivo archivo) {
+        archivos.add(archivo);
+    }
 
+    public List<InformaciónArchivo> getGrupoDuplicado() {
+        return new ArrayList<>(archivos); // Copia defensiva.
     }
 }

@@ -5,4 +5,10 @@ Ya tengo formas de manejar bien los errores y demás. Solo queda este algoritmo.
 Mi idea es:
 -Recibo la carpeta de inicio. Hago las verificaciones de permisos y eso. HECHO.
 -Recorro la carpeta con un Files.walk(), y todos los archivos que voy encontrando los agrego a un List<Path>. HECHO.
--Ahora quiero hacer un Map<Long, List<Path>> para agrupar archivos por tamaño y filtrar los únicos. SIN HACER.
+-Ahora hice un Map<Long, List<Path>> para agrupar archivos por tamaño y filtrar los únicos. HECHO.
+
+Mis ideas siguientes son comparar: hash parcial, luego hash completo, luego bytes.
+Pero para esto tengo varias dudas debido a las distintas formas de hacer todo esto.
+En cuento a lo primero: hash parcial, debería hacer otro Map<String, Path> ? para descartar más?
+Esta duda es que dentro del mismo tamaño puede haber grupos de archivos duplicados distintos, por ejemplo:
+6 archivos con el mismo tamaño y 4 son duplicados 2 a dos. Quiero centrarme en esto ahora.

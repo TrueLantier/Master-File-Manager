@@ -16,8 +16,10 @@ import java.util.stream.Stream;
  */
 
 public class BuscarDuplicados {
-    private static List<Path> listaElementos = new ArrayList<>();
-    private static Map<Long, List<Path>> listaPorTamaño;
+    private static List<Path> listaElementos;
+    private static List<Map.Entry<Long, List<Path>>> listaDuplicadosTamaño;
+    private static List<Map.Entry<Long, List<Path>>> listaDuplicadosNombre;
+    private static Map<Long, List<Path>> mapa;
 
     public static void inicioBúsqueda(String rutaDirectorio) {
         if (Validador.validar(rutaDirectorio, Operaciones.BUSCAR_DUPLICADOS)) {
@@ -26,6 +28,7 @@ public class BuscarDuplicados {
 
         hacerLista(rutaDirectorio);
         hacerMapa(listaElementos);
+        buscarDuplicadosTamaño();
     }
 
     public static void hacerLista(String rutaElementos) {
@@ -33,7 +36,7 @@ public class BuscarDuplicados {
          * Otra opción.
          * List<Path> paths = Files.walk(Path.of(rutaElementos)).filter(Files::isRegularFile).toList();
          */
-
+        listaElementos = new ArrayList<>();
         try (Stream<Path> stream = Files.walk(Path.of(rutaElementos))) {
             stream.filter(Files::isRegularFile)
                     .forEach(path -> {
@@ -52,12 +55,12 @@ public class BuscarDuplicados {
     }
 
     private static void hacerMapa(List<Path> elementos) {
-        listaPorTamaño = new HashMap<>();
+        mapa = new HashMap<>();
 
         for (Path path : elementos) {
             try {
                 long tamano = Files.size(path);
-                List<Path> lista = listaPorTamaño.computeIfAbsent(tamano, k -> new ArrayList<>());
+                List<Path> lista = mapa.computeIfAbsent(tamano, k -> new ArrayList<>());
                 lista.add(path);
 
             } catch (Exception e) {
@@ -65,6 +68,26 @@ public class BuscarDuplicados {
                         e.getMessage(), e);
             }
         }
+    }
+
+    private static void buscarDuplicadosTamaño() {
+        listaDuplicadosTamaño = new ArrayList<>();
+        for (Map.Entry<Long, List<Path>> entrada : mapa.entrySet()) {
+            if (entrada.getValue().size() > 1) {
+                listaDuplicadosTamaño.add(entrada);
+            }
+        }
+
+        // 2) Ordenar por tamaño para que la salida sea estable y legible.
+        listaDuplicadosTamaño.sort(Map.Entry.comparingByKey());
+    }
+
+    private static void buscarDuplicadosNombre() {
+
+    }
+
+    public static Map<Long, List<Path>> getListaPorTamaño() {
+        return new HashMap<>(mapa);
     }
 
     public static void mostrarLista() {
@@ -75,7 +98,7 @@ public class BuscarDuplicados {
     public static void mostrarMapaTamaño() {
         // 1) Filtras y ordenas las entradas que te interesan
         List<Map.Entry<Long, List<Path>>> duplicados = new ArrayList<>();
-        for (Map.Entry<Long, List<Path>> entrada : listaPorTamaño.entrySet()) {
+        for (Map.Entry<Long, List<Path>> entrada : mapa.entrySet()) {
             if (entrada.getValue().size() > 1) {
                 duplicados.add(entrada);
             }
