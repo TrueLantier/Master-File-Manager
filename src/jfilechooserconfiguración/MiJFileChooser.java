@@ -5,6 +5,43 @@ import java.io.File;
 import java.nio.file.Path;
 
 public class MiJFileChooser {
+
+    public static String seleccionarElemento() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Seleccionar Elemento");
+        chooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
+        int resultado = chooser.showOpenDialog(null);
+        if (resultado == JFileChooser.APPROVE_OPTION) {
+            return chooser.getSelectedFile().toPath().toString();
+        }
+
+        return "";
+    }
+
+    public static String seleccionarDestino() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Seleccionar Destino");
+        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+        int resultado = chooser.showOpenDialog(null);
+        if (resultado == JFileChooser.APPROVE_OPTION) {
+            return chooser.getSelectedFile().toPath().toString();
+        }
+
+        return "";
+    }
+
+    public static String seleccionarCarpeta() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Seleccionar Carpeta");
+        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+        int resultado = chooser.showOpenDialog(null);
+        if (resultado == JFileChooser.APPROVE_OPTION) {
+            return chooser.getSelectedFile().toPath().toString();
+        }
+
+        return "";
+    }
+
     public static void chooserUno(JFileChooser chooser) {
         int result = chooser.showOpenDialog(null); // Por defecto FILES ONLY.
 
