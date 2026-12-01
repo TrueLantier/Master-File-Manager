@@ -2,7 +2,6 @@ package main;
 
 import nio.duplicados.AlgoritmoBúsqueda;
 import nio.manejoerrores.MensajesError;
-
 import java.io.IOException;
 
 
@@ -16,10 +15,11 @@ public class Main {
         String ruta6 = "/home/angel/Documentos/Mangas/pruebas/NOVELAS/Battle Through the Heavens 1401-1500.pdf";
         String ruta7 = "/home/angel/Vídeos/PELÍCULAS/carpeta";
         String ruta8 = "/home/angel/Vídeos";
-        String ruta9 = "/home/angel/Documentos";
+
         String[] nombres = { "1", "2", "3"};
 
-        AlgoritmoBúsqueda.algoritmoBúsqueda(ruta9);
+        AlgoritmoBúsqueda.algoritmoBúsqueda(ruta7);
+        //AlgoritmoBúsqueda.algoritmoBúsquedaNombre(ruta7);
         //AlgoritmoBúsqueda.mostrarMapaTamaño();
         // BuscarDuplicados.mostrarMapaNombre();
         //BuscarDuplicados.mostrarLista();

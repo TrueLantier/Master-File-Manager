@@ -1,11 +1,15 @@
-package gui;
+package jfilechooserconfiguración;
 
+import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import javax.swing.*;
 import java.io.File;
 import java.nio.file.Path;
 
 public class JFCPrueba {
-    static void main(String[] args) {
+    static void main(String[] args) throws Exception{
+        // UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+        // UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        UIManager.setLookAndFeel(new FlatMacDarkLaf());
         JFileChooser chooser = new JFileChooser();
         chooserTres(chooser);
     }
@@ -39,7 +43,7 @@ public class JFCPrueba {
 
     private static void chooserDos(JFileChooser chooser) {
         chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-        int result = chooser.showOpenDialog(null); // Por defecto FILES ONLY.
+        int result = chooser.showOpenDialog(null);
 
         if (result == JFileChooser.APPROVE_OPTION) {
             Path directorio = chooser.getSelectedFile().toPath();
