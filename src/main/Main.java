@@ -1,5 +1,6 @@
 package main;
 
+import menú.MenúPrincipal;
 import nio.duplicados.AlgoritmoBúsqueda;
 import nio.manejoerrores.MensajesError;
 import java.io.IOException;
@@ -18,11 +19,14 @@ public class Main {
 
         String[] nombres = { "1", "2", "3"};
 
-        AlgoritmoBúsqueda.algoritmoBúsqueda(ruta7);
+        // AlgoritmoBúsqueda.algoritmoBúsqueda(ruta7);
         //AlgoritmoBúsqueda.algoritmoBúsquedaNombre(ruta7);
         //AlgoritmoBúsqueda.mostrarMapaTamaño();
         // BuscarDuplicados.mostrarMapaNombre();
         //BuscarDuplicados.mostrarLista();
+
+        MenúPrincipal menú = new MenúPrincipal();
+        menú.iniciar();
 
         MensajesError.mostrarErrores();
     }
