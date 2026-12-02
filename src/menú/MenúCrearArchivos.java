@@ -17,6 +17,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                 case 1 -> {
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     if (rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     elegirTipo();
@@ -29,6 +30,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     String nombre = obtenerUnNombre();
                     if (rutaDestino.isEmpty() || nombre.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     elegirTipo();
@@ -42,6 +44,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                     int cantidad = obtenerOpción();
 
                     if (rutaDestino.isEmpty() || cantidad < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     elegirTipo();
@@ -57,6 +60,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                     String nombre = obtenerUnNombre();
 
                     if (rutaDestino.isEmpty() || cantidad < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     elegirTipo();

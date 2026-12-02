@@ -19,6 +19,7 @@ public class MenúMover extends MenúGeneral{
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
 
                     if (rutaInicial.isEmpty() || rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 
@@ -34,6 +35,7 @@ public class MenúMover extends MenúGeneral{
                     int cantidad = obtenerOpción();
 
                     if (rutaInicial.isEmpty() || rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 
@@ -50,6 +52,7 @@ public class MenúMover extends MenúGeneral{
                     String[] nombres = obtenerNombres();
 
                     if (rutaInicial.isEmpty() || rutaDestino.isEmpty() || nombres.length < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 

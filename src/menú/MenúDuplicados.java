@@ -17,6 +17,7 @@ public class MenúDuplicados extends MenúGeneral{
                 case 1 -> {
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     if (rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     AlgoritmoBúsqueda.algoritmoBúsqueda(rutaDestino);
@@ -27,6 +28,7 @@ public class MenúDuplicados extends MenúGeneral{
                 case 2 -> {
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     if (rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     AlgoritmoBúsqueda.algoritmoBúsquedaNombre(rutaDestino);
@@ -36,6 +38,7 @@ public class MenúDuplicados extends MenúGeneral{
                 case 3 -> {
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     if (rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     AlgoritmoBúsqueda.algoritmoBúsquedaTamaño(rutaDestino);

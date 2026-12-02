@@ -17,6 +17,7 @@ public class MenúCrearDirectorios extends MenúGeneral{
                 case 1 -> {
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     if (rutaDestino.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     NioCrearCarpeta.crearCarpeta(rutaDestino);
@@ -28,6 +29,7 @@ public class MenúCrearDirectorios extends MenúGeneral{
                     String rutaDestino = MiJFileChooser.seleccionarDestino();
                     String nombre = obtenerUnNombre();
                     if (rutaDestino.isEmpty() || nombre.isEmpty()) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
                     NioCrearCarpeta.crearCarpeta(rutaDestino, nombre);
@@ -40,6 +42,7 @@ public class MenúCrearDirectorios extends MenúGeneral{
                     int cantidad = obtenerOpción();
 
                     if (rutaDestino.isEmpty() || cantidad < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 
@@ -55,6 +58,7 @@ public class MenúCrearDirectorios extends MenúGeneral{
                     int cantidad = obtenerOpción();
 
                     if (rutaDestino.isEmpty() || nombre.isEmpty() ||cantidad < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 
@@ -67,6 +71,7 @@ public class MenúCrearDirectorios extends MenúGeneral{
                     String[] nombres = obtenerNombres();
 
                     if (rutaDestino.isEmpty() || nombres.length < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 
@@ -79,6 +84,7 @@ public class MenúCrearDirectorios extends MenúGeneral{
                     String[] nombres = obtenerNombres();
 
                     if (rutaDestino.isEmpty() || nombres.length < 1) {
+                        System.out.println("Error o campo vacío.");
                         continue;
                     }
 
