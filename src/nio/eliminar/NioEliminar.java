@@ -37,7 +37,6 @@ public class NioEliminar {
                 }
                 Files.delete(elemento);
             }
-
         } catch (Exception e) {
             MensajesError.agregarError(rutaEliminar, Operaciones.ELIMINAR, e.getMessage(), e);
         }
