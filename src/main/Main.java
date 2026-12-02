@@ -1,13 +1,15 @@
 package main;
 
+import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import menú.MenúPrincipal;
 import nio.duplicados.AlgoritmoBúsqueda;
 import nio.manejoerrores.MensajesError;
-import java.io.IOException;
+import javax.swing.*;
 
 
 public class Main {
-    static void main(String[] args) throws IOException {
+    static void main(String[] args) throws Exception {
+        UIManager.setLookAndFeel(new FlatMacDarkLaf());
         String ruta1 = "/home/angel/Documentos/ESCUELA/FASE 2/Master File Manager/src/laboratorio/salados";
         String ruta2 = "/home/angel/Documentos/ESCUELA/FASE 2/Master File Manager/src/laboratorio/salados/22";
         String ruta3 = "/home/angel/Documentos/ESCUELA/FASE 2/Master File Manager/src/laboratorio";

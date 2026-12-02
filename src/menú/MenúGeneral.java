@@ -1,9 +1,7 @@
 package menú;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Scanner;
 
 public abstract class MenúGeneral {
@@ -24,13 +22,19 @@ public abstract class MenúGeneral {
     }
 
     protected String[] obtenerNombres() {
+        System.out.println("Escriba \"FMexit\" para dejar de escribir nombres.");
         List<String> nombres = new ArrayList<>();
-        String nombre = "1";
-        while (!nombre.isEmpty()) {
+        String nombre = "";
+        while (!nombre.equals("FMexit")) {
             nombre = scanner.nextLine();
             nombres.add(nombre);
         }
         return nombres.toArray(new String[0]);
+    }
+
+    protected String obtenerUnNombre() {
+        System.out.print("Escriba el nombre: ");
+        return scanner.nextLine();
     }
 
     abstract void mostrarMenú();

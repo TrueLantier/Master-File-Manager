@@ -9,7 +9,7 @@ import java.nio.file.Path;
 
 public class NioCrearCarpeta {
 
-    public static void crearCarpeta(String ruta) throws IOException {
+    public static void crearCarpeta(String ruta) {
         if (Validador.validar(ruta, Operaciones.CREAR_CARPETA)) {
             return;
         }
@@ -24,10 +24,15 @@ public class NioCrearCarpeta {
             }
         }
 
-        Files.createDirectory(carpeta);
+        try {
+            Files.createDirectory(carpeta);
+        } catch (IOException e) {
+            MensajesError.agregarError(ruta, Operaciones.CREAR_CARPETA, e.getMessage(), e);
+        }
+
     }
 
-    public static void crearCarpeta(String ruta, String nombre) throws IOException {
+    public static void crearCarpeta(String ruta, String nombre) {
         if (Validador.validar(ruta, Operaciones.CREAR_CARPETA)) {
             return;
         }
@@ -42,10 +47,14 @@ public class NioCrearCarpeta {
             }
         }
 
-        Files.createDirectory(carpeta);
+        try {
+            Files.createDirectory(carpeta);
+        } catch (IOException e) {
+            MensajesError.agregarError(ruta, Operaciones.CREAR_CARPETA, e.getMessage(), e);
+        }
     }
 
-    public static void crearCarpeta(String ruta, int cantidad) throws IOException {
+    public static void crearCarpeta(String ruta, int cantidad) {
         if (Validador.validar(ruta, Operaciones.CREAR_CARPETA)) {
             return;
         }
@@ -61,11 +70,15 @@ public class NioCrearCarpeta {
                 }
             }
 
-            Files.createDirectory(carpeta);
+            try {
+                Files.createDirectory(carpeta);
+            } catch (IOException e) {
+                MensajesError.agregarError(ruta, Operaciones.CREAR_CARPETA, e.getMessage(), e);
+            }
         }
     }
 
-    public static void crearCarpeta(String ruta, String nombre, int cantidad) throws IOException {
+    public static void crearCarpeta(String ruta, String nombre, int cantidad) {
         if (Validador.validar(ruta, Operaciones.CREAR_CARPETA)) {
             return;
         }
@@ -81,11 +94,15 @@ public class NioCrearCarpeta {
                 }
             }
 
-            Files.createDirectory(carpeta);
+            try {
+                Files.createDirectory(carpeta);
+            } catch (IOException e) {
+                MensajesError.agregarError(ruta, Operaciones.CREAR_CARPETA, e.getMessage(), e);
+            }
         }
     }
 
-    public static void crearCarpeta(String ruta, String[] nombres, boolean anidar) throws IOException {
+    public static void crearCarpeta(String ruta, String[] nombres, boolean anidar) {
         if (Validador.validar(ruta, Operaciones.CREAR_CARPETA)) {
             return;
         }
@@ -95,7 +112,11 @@ public class NioCrearCarpeta {
             for (String nombre: nombres) {
                 carpetas = carpetas.resolve(nombre);
             }
-            Files.createDirectories(carpetas);
+            try {
+                Files.createDirectories(carpetas);
+            } catch (IOException e) {
+                MensajesError.agregarError(ruta, Operaciones.CREAR_CARPETA, e.getMessage(), e);
+            }
             return;
 
             /**
@@ -117,7 +138,11 @@ public class NioCrearCarpeta {
                 }
             }
 
-            Files.createDirectory(carpetas);
+            try {
+                Files.createDirectory(carpetas);
+            } catch (IOException e) {
+                MensajesError.agregarError(ruta, Operaciones.CREAR_CARPETA, e.getMessage(), e);
+            }
         }
     }
 }

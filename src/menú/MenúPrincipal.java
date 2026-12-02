@@ -28,7 +28,7 @@ public class MenúPrincipal extends MenúGeneral {
 
                 case 0 -> {
                     ejecutando = false;
-                    System.out.println("Has salido del JAVA FILE MANAGER ");
+                    System.out.println("\tHas salido del JAVA FILE MANAGER ");
                 }
 
                 default -> System.out.println(

@@ -10,9 +10,8 @@ import java.nio.file.Path;
 public class NioCrearArchivo {
 
     private static String tipoArchivo = ".txt"; // Por defecto.
-    public static String[] tiposArchivos = { ".txt", ".md", ".java", ".sh", ".py"};
 
-    public static void crearArchivo(String ruta) throws IOException {
+    public static void crearArchivo(String ruta) {
         if (Validador.validar(ruta, Operaciones.CREAR_ARCHIVO)) {
             return;
         }
@@ -26,10 +25,14 @@ public class NioCrearArchivo {
             }
         }
 
-        Files.createFile(archivo);
+        try {
+            Files.createFile(archivo);
+        } catch (IOException e) {
+            MensajesError.agregarError(ruta, Operaciones.CREAR_ARCHIVO, e.getMessage(), e);
+        }
     }
 
-    public static void crearArchivo(String ruta, String nombre) throws IOException {
+    public static void crearArchivo(String ruta, String nombre) {
         if (Validador.validar(ruta, Operaciones.CREAR_ARCHIVO)) {
             return;
         }
@@ -43,10 +46,14 @@ public class NioCrearArchivo {
             }
         }
 
-        Files.createFile(archivo);
+        try {
+            Files.createFile(archivo);
+        } catch (IOException e) {
+            MensajesError.agregarError(ruta, Operaciones.CREAR_ARCHIVO, e.getMessage(), e);
+        }
     }
 
-    public static void crearArchivo(String ruta, int cantidad) throws IOException {
+    public static void crearArchivo(String ruta, int cantidad) {
         if (Validador.validar(ruta, Operaciones.CREAR_ARCHIVO)) {
             return;
         }
@@ -62,11 +69,15 @@ public class NioCrearArchivo {
                 }
             }
 
-            Files.createFile(archivo);
+            try {
+                Files.createFile(archivo);
+            } catch (IOException e) {
+                MensajesError.agregarError(ruta, Operaciones.CREAR_ARCHIVO, e.getMessage(), e);
+            }
         }
     }
 
-    public static void crearArchivo(String ruta, String nombre, int cantidad) throws IOException {
+    public static void crearArchivo(String ruta, String nombre, int cantidad) {
         if (Validador.validar(ruta, Operaciones.CREAR_ARCHIVO)) {
             return;
         }
@@ -82,7 +93,11 @@ public class NioCrearArchivo {
                 }
             }
 
-            Files.createFile(archivo);
+            try {
+                Files.createFile(archivo);
+            } catch (IOException e) {
+                MensajesError.agregarError(ruta, Operaciones.CREAR_ARCHIVO, e.getMessage(), e);
+            }
         }
     }
 
@@ -90,5 +105,7 @@ public class NioCrearArchivo {
         NioCrearArchivo.tipoArchivo = tipoArchivo;
     }
 
-
+    public static String getTipoArchivo() {
+        return tipoArchivo;
+    }
 }

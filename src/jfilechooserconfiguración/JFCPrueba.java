@@ -7,8 +7,6 @@ import java.nio.file.Path;
 
 public class JFCPrueba {
     static void main(String[] args) throws Exception{
-        // UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
-        // UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         UIManager.setLookAndFeel(new FlatMacDarkLaf());
         JFileChooser chooser = new JFileChooser();
         chooserTres(chooser);
