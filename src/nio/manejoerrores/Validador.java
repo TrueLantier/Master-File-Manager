@@ -46,12 +46,12 @@ public class Validador {
     }
 
     // Uso para NioGuardarNombres
-    public static boolean estáVacío(Path path, Operaciones operación) throws IOException {
+    public static boolean estáVacío(Path path, Operaciones operación) {
         try (DirectoryStream<Path> elementos = Files.newDirectoryStream(path)){
             if (!elementos.iterator().hasNext()) {
                 throw new NoSuchElementException("No hay elementos en esta carpeta.");
             }
-        } catch (NoSuchElementException e) {
+        } catch (Exception e) {
             MensajesError.agregarError(path.toString(), operación, e.getMessage(), e);
             return true;
         }

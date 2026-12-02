@@ -17,12 +17,11 @@ import java.util.Locale;
 public class NioGuardarNombres {
     private static String rutaDeGuardado = "src/nio/guardarnombres/listas";
     private static String nombrePadre;
-    private static final String OPERACIÓN = "Guardar nombres";
     private static final Locale locale = Locale.getDefault();
     private static final Collator collator = Collator.getInstance(locale);
     private static List<String> nombresArchivos;
 
-    public static void guardarNombres(String rutaNombres) throws IOException {
+    public static void guardarNombres(String rutaNombres) {
         if (Validador.validar(rutaNombres, Operaciones.GUARDAR_NOMBRES)) {
             return;
         }
@@ -32,7 +31,7 @@ public class NioGuardarNombres {
         copiarNombresArchivos(path);
     }
 
-    public static void guardarNombres(String rutaNombres, boolean objetivo, String nombre) throws IOException {
+    public static void guardarNombres(String rutaNombres, boolean objetivo, String nombre) {
         if (Validador.validar(rutaNombres, Operaciones.GUARDAR_NOMBRES)) {
             return;
         }
@@ -41,7 +40,7 @@ public class NioGuardarNombres {
         copiarNombresArchivos(path, nombre);
     }
 
-    public static void guardarNombres(String rutaNombres, String rutaGuardado) throws IOException{
+    public static void guardarNombres(String rutaNombres, String rutaGuardado) {
         if (Validador.validar(rutaNombres, Operaciones.GUARDAR_NOMBRES)) {
             return;
         }
@@ -54,7 +53,7 @@ public class NioGuardarNombres {
         copiarNombresArchivos(path);
     }
 
-    public static void guardarNombres(String rutaNombres, String rutaGuardado, boolean objetivo, String nombre) throws IOException{
+    public static void guardarNombres(String rutaNombres, String rutaGuardado, boolean objetivo, String nombre) {
         if (Validador.validar(rutaNombres, Operaciones.GUARDAR_NOMBRES)) {
             return;
         }
@@ -67,7 +66,7 @@ public class NioGuardarNombres {
         copiarNombresArchivos(path, nombre);
     }
 
-    private static void copiarNombresArchivos(Path path) throws IOException{ // Copiar todo.
+    private static void copiarNombresArchivos(Path path) { // Copiar todo.
         if (Validador.estáVacío(path, Operaciones.GUARDAR_NOMBRES)) {
             System.out.println("hola");
             return;
@@ -87,7 +86,7 @@ public class NioGuardarNombres {
         }
     }
 
-    private static void copiarNombresArchivos(Path path, String nombreObjetivo) throws IOException{
+    private static void copiarNombresArchivos(Path path, String nombreObjetivo) {
         if (Validador.estáVacío(path, Operaciones.GUARDAR_NOMBRES)) {
             return;
         }
