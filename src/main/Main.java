@@ -7,7 +7,7 @@ import javax.swing.*;
 
 public class Main {
     static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new FlatMacDarkLaf());
+        // UIManager.setLookAndFeel(new FlatMacDarkLaf()); // Opcional
         MenúPrincipal menú = new MenúPrincipal();
         menú.iniciar();
         MensajesError.mostrarErrores();
