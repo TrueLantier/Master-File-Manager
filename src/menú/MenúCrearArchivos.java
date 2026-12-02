@@ -31,6 +31,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                     if (rutaDestino.isEmpty() || nombre.isEmpty()) {
                         continue;
                     }
+                    elegirTipo();
                     NioCrearArchivo.crearArchivo(rutaDestino, nombre);
                     System.out.println("Operación Exitosa");
                 }
@@ -43,7 +44,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                     if (rutaDestino.isEmpty() || cantidad < 1) {
                         continue;
                     }
-
+                    elegirTipo();
                     NioCrearArchivo.crearArchivo(rutaDestino, cantidad);
                     System.out.println("Operación Exitosa");
 
@@ -58,7 +59,7 @@ public class MenúCrearArchivos extends MenúGeneral{
                     if (rutaDestino.isEmpty() || cantidad < 1) {
                         continue;
                     }
-
+                    elegirTipo();
                     NioCrearArchivo.crearArchivo(rutaDestino, nombre, cantidad);
                     System.out.println("Operación Exitosa");
                 }
@@ -95,17 +96,30 @@ public class MenúCrearArchivos extends MenúGeneral{
                 3: .sh
                 4: .java
                 5: .py
-                0: Salir
                 """);
 
             int opción = obtenerOpción();
             switch (opción) {
-                case 1 -> NioCrearArchivo.setTipoArchivo(".txt");
-                case 2 -> NioCrearArchivo.setTipoArchivo(".md");
-                case 3 -> NioCrearArchivo.setTipoArchivo(".sh");
-                case 4 -> NioCrearArchivo.setTipoArchivo(".java");
-                case 5 -> NioCrearArchivo.setTipoArchivo(".py");
-                case 0 -> elegir = false;
+                case 1 -> {
+                    NioCrearArchivo.setTipoArchivo(".txt");
+                    elegir = false;
+                }
+                case 2 -> {
+                    NioCrearArchivo.setTipoArchivo(".md");
+                    elegir = false;
+                }
+                case 3 -> {
+                    NioCrearArchivo.setTipoArchivo(".sh");
+                    elegir = false;
+                }
+                case 4 -> {
+                    NioCrearArchivo.setTipoArchivo(".java");
+                    elegir = false;
+                }
+                case 5 -> {
+                    NioCrearArchivo.setTipoArchivo(".py");
+                    elegir = false;
+                }
                 default -> System.out.println("Opción no válida.");
             }
         }
